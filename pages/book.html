@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking</title>
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="/css/login.css">
+  <link rel="stylesheet" href="/css/book.css">
+
+  <!-- SUCCESS ICON STYLES -->
+  <style>
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap input,
+    .input-wrap select {
+      padding-right: 42px;
+    }
+
+    .success-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%) scale(0.9);
+      font-size: 14px;
+      color: #22c55e;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .input-wrap.success .success-icon {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<header class="login-header">
+  <a href="/" class="logo">▲ Explore World</a>
+
+  <div class="search-bar">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="#6b746a">
+      <path
+        d="M10.875 2.25a8.625 8.625 0 1 0 5.546 15.231l4.049 4.05a.75.75 0 0 0 1.06-1.061l-4.049-4.05a8.625 8.625 0 0 0-6.606-14.17" />
+    </svg>
+    <input type="text" placeholder="Search">
+  </div>
+</header>
+
+<!-- BOOKING FORM -->
+<section class="booking-form-section">
+  <div class="booking-card fade-in">
+
+    <div class="booking-header">
+      <span class="badge">Pakistan Tours</span>
+      <h2>Plan your escape</h2>
+      <p>Mountains, valleys, and moments you’ll never forget.</p>
+    </div>
+
+    <form class="booking-form">
+
+      <div class="form-row">
+        <div class="input-wrap">
+          <input type="text" placeholder="Full name" required>
+          <span class="success-icon">✔</span>
+        </div>
+
+        <div class="input-wrap">
+          <input type="email" placeholder="Email" required>
+          <span class="success-icon">✔</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="input-wrap">
+          <select required>
+            <option value="">Destination</option>
+            <option>Hunza Valley</option>
+            <option>Skardu</option>
+            <option>Fairy Meadows</option>
+            <option>Gilgit</option>
+            <option>Swat Valley</option>
+            <option>Neelum Valley</option>
+          </select>
+          <span class="success-icon">✔</span>
+        </div>
+
+        <div class="input-wrap">
+          <input type="date" required>
+          <span class="success-icon">✔</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="input-wrap">
+          <select required>
+            <option value="">Travelers</option>
+            <option>1 Person</option>
+            <option>2 People</option>
+            <option>3–5 People</option>
+            <option>6–10 People</option>
+          </select>
+          <span class="success-icon">✔</span>
+        </div>
+
+        <div class="input-wrap">
+          <select required>
+            <option value="">Package</option>
+            <option>Standard</option>
+            <option>Premium</option>
+            <option>Custom</option>
+          </select>
+          <span class="success-icon">✔</span>
+        </div>
+      </div>
+
+      <textarea rows="3" placeholder="Anything special we should know? (optional)"></textarea>
+
+      <button type="submit" class="submit-btn">
+        Request booking
+      </button>
+
+      <p class="form-note">We’ll get back to you within 24 hours.</p>
+
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER (UNCHANGED) -->
+<footer class="site-footer">
+  <!-- your existing footer remains exactly the same -->
+</footer>
+<!-- SUCCESS POPUP -->
+<div class="success-popup" id="successPopup">
+  <div class="popup-box">
+    <div class="popup-icon">✔</div>
+    <h3>Booking Requested</h3>
+    <p>Your booking request has been submitted successfully.</p>
+    <button id="popupOk">Okay</button>
+  </div>
+</div>
+
+<!-- SUCCESS ICON JS -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  // fake success icons (unchanged behavior)
+  document.querySelectorAll(".input-wrap input, .input-wrap select")
+    .forEach(field => {
+      field.addEventListener("input", () => {
+        field.parentElement.classList.toggle(
+          "success",
+          field.value.trim() !== ""
+        );
+      });
+
+      field.addEventListener("change", () => {
+        field.parentElement.classList.toggle(
+          "success",
+          field.value.trim() !== ""
+        );
+      });
+    });
+
+  // popup logic (THIS WAS MISSING PROPERLY)
+  const form = document.querySelector(".booking-form");
+  const popup = document.getElementById("successPopup");
+  const okBtn = document.getElementById("popupOk");
+
+  if (!form || !popup || !okBtn) {
+    console.error("Popup elements missing");
+    return;
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault(); 
+    popup.classList.add("show"); 
+  });
+
+  okBtn.addEventListener("click", () => {
+    window.location.href = "/"; 
+  });
+
+});
+</script>
+
+
+</body>
+</html>
